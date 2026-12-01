@@ -1,4 +1,5 @@
 # 2c.SIMULATING ARP /RARP PROTOCOLS
+## REG NO 212225230060
 ## AIM
 To write a python program for simulating ARP protocols using TCP.
 ## ALGORITHM:
@@ -17,9 +18,64 @@ stored.
 5. Map the IP address with its MAC address and return the MAC address to client.
 P
 ## PROGRAM - ARP
-## OUPUT - ARP
+client.py
+```
+import socket 
+s=socket.socket() 
+s.bind(('localhost',9000)) 
+s.listen(5) 
+c,addr=s.accept() 
+address={"165.165.80.80":"6A:08:AA:C2","165.165.79.1":"8A:BC:E3:FA"}; 
+while True: 
+    ip=c.recv(1024).decode() 
+    try: 
+        c.send(address[ip].encode()) 
+    except KeyError: 
+        c.send("Not Found".encode())
+```
+server.py
+```
+import socket 
+s=socket.socket() 
+s.connect(('localhost',9000)) 
+while True: 
+    ip=input("Enter logical Address : ") 
+    s.send(ip.encode()) 
+    print("MAC Address",s.recv(1024).decode())
+```
+
 ## PROGRAM - RARP
+client.py
+```
+import socket 
+s=socket.socket() 
+s.bind(('localhost',7000)) 
+s.listen(5)
+c,addr=s.accept() 
+address={"6A:08:AA:C2":"192.168.1.100","8A:BC:E3:FA":"192.168.1.99"}; 
+while True:
+    ip=c.recv(1024).decode() 
+    try: 
+        c.send(address[ip].encode()) 
+    except KeyError: 
+        c.send("Not Found".encode())
+```
+server.py
+```
+import socket 
+s=socket.socket() 
+s.connect(('localhost',7000))
+while True: 
+    ip=input("Enter MAC Address : ") 
+    s.send(ip.encode()) 
+    print("Logical Address", s.recv(1024).decode())
+```
+## OUPUT - ARP
+<img width="1322" height="272" alt="image" src="https://github.com/user-attachments/assets/2a34182e-20cb-4828-81e5-d266ec887570" />
+
 ## OUPUT -RARP
+<img width="1432" height="360" alt="image" src="https://github.com/user-attachments/assets/2fd49dbb-1583-44df-ac47-08fafdd7c098" />
+
 ## RESULT
 Thus, the python program for simulating ARP protocols using TCP was successfully 
 executed.
